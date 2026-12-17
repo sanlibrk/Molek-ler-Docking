@@ -13,17 +13,12 @@ Sertan Çevik ve arkadaşlarının [iki nohut türünde kuraklık yanıtı ve ya
 - [AutoDock Vina](https://autodock-vina.readthedocs.io/): poz üretimi. R: sonuç tablosu, tekrarlara göre dağılımlar ve şekiller.
 - Birincil ölçüt: en üst sıradaki pozun kristal poza göre, ağır atomlar ve eşdeğer atomlar gözetilerek hesaplanan RMSD’si. En iyi geometrik poz ayrıca raporlanacak; algoritmanın kendi skoruyla karıştırılmayacak. Sabit protokolle farklı tohumlar kullanılacak ve tüm tekrarlar gösterilecek. Bağlı referans pozdan belirlenen cep ile yapılan deney, kör bağlanma yeri keşfi değildir. Docking skoru deneysel bağlanma afinitesinin yerini tutmaz.
 
-## Bir haftalık çalışma
+## Çalışmanın bilimsel akışı
 
-| Gün | Çıktı |
-| --- | --- |
-| 1 | Literatür özeti, yapı kimlikleri, araştırma sorusu ve değerlendirme planı |
-| 2 | Zincir ve ligand seçiminin kontrolü; 3B bağlanma cebi görseli |
-| 3 | İlk yeniden yerleştirme ve kaydedilmiş parametreler |
-| 4 | Tohum tekrarları ve ligandsız yapıda keşifsel kontrol |
-| 5 | R ile RMSD, skor ve poz karşılaştırmaları |
-| 6 | Tekrarlanabilir çalıştırma adımları, sonuç yorumu ve sınırlamalar |
-| 7 | Sunum ve prova: biyolojik soru → yöntem → sonuç → sınırlar |
+1. **Araştırma sorusu ve literatür.** [Sertan Çevik’in çalışmaları ve PYL2–ABA kaynakları](docs/literatur-incelemesi.md).
+2. **Girdiler ve protokol.** Referans yapı, protein zinciri, ligand kimyası, arama kutusu ve kayıt altına alınan ayarlar.
+3. **Çalıştırma ve doğrulama.** Poz üretimi, ağır atom RMSD’si, temas denetimi ve eşleştirilmiş arama bütçesi karşılaştırması.
+4. **Analiz ve yayın.** Ham ölçüm, R ile tablolar ve grafikler, akademik rapor ile ders sunumu.
 
 **Durum:** Araştırma tasarımı hazır. Henüz deney sonucu veya performans iddiası yok.
 
