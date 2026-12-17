@@ -29,4 +29,6 @@ Sertan Çevik ve arkadaşlarının [iki nohut türünde kuraklık yanıtı ve ya
 
 ## Uygulamalı eğitim
 
+**Ders düzeni:** Her derste aynı adımı iki açıdan okuyacağız: *Genetikçi gözüyle* biyolojik soru ve kanıt; *bilgisayar mühendisi gözüyle* veri temsili, algoritma, doğrulama ve hata kaynakları. Bir kısa **Bağlantı** notu, teknik kararın biyolojik yorumu nasıl etkilediğini gösterecek.
+
 - [Ders 1 · Docking mantığı, algoritma, yazılım akışı ve R alıştırması](dersler/01-docking-mantigi-ve-R.md)
