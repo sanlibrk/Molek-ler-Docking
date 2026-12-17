@@ -1,0 +1,12 @@
+{
+  "checks": "PASS",
+  "runs": 16,
+  "poses": 144,
+  "atom_mapping_permutations": 4,
+  "max_independent_rmsd_discrepancy_A": 1.7763568394002505e-15,
+  "control_tests": [
+    "identity=0 Å",
+    "5 Å translation=5 Å",
+    "equivalent graph permutation=0 Å"
+  ]
+}

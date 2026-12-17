@@ -1,0 +1,38 @@
+{
+  "structure": "3KB0",
+  "seeds": [
+    11,
+    22,
+    33,
+    44,
+    55,
+    66,
+    77,
+    88
+  ],
+  "groups": {
+    "A": {
+      "exhaustiveness": 4,
+      "n": 8,
+      "top1_median_rmsd_A": 2.19881498692044,
+      "best_median_rmsd_A": 2.19881498692044,
+      "median_seconds": 6.557513583498803,
+      "top1_success": 0,
+      "best_success": 0
+    },
+    "B": {
+      "exhaustiveness": 16,
+      "n": 8,
+      "top1_median_rmsd_A": 2.204896765529459,
+      "best_median_rmsd_A": 2.204896765529459,
+      "median_seconds": 26.30872579199786,
+      "top1_success": 0,
+      "best_success": 0
+    }
+  },
+  "paired": {
+    "median_B_minus_A_top1_A": 0.0060817786090190395,
+    "median_B_minus_A_best_A": 0.0060817786090190395,
+    "median_B_over_A_seconds": 4.12914424205262
+  }
+}

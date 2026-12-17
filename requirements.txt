@@ -1,0 +1,8 @@
+vina==1.2.7
+meeko==0.7.1
+rdkit==2026.9.3
+gemmi==0.7.5
+numpy==2.5.5
+scipy==1.18.1
+spyrmsd==0.9.0
+matplotlib==3.11.2

@@ -1,0 +1,3 @@
+"arm","exhaustiveness","seeds","threshold_A","top1_success_count","top1_success_percent","any_success_count","any_success_percent","median_top1_rmsd_A","median_best_rmsd_A","median_seconds","median_top1_score","median_top1_contact_jaccard"
+"A",4,8,2,0,0,0,0,2.19881498692044,2.19881498692044,6.5575135834988,-8.2865,0.432748538011696
+"B",16,8,2,0,0,0,0,2.20489676552946,2.20489676552946,26.3087257919979,-8.294,0.444444444444444

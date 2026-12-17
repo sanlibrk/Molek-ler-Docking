@@ -1,0 +1,42 @@
+{
+  "source": "3KB0 chain A and A8S chain A author residue 189",
+  "center_A": [
+    25.659,
+    -20.584,
+    -12.907
+  ],
+  "box_A": [
+    20.0,
+    20.0,
+    20.0
+  ],
+  "atom_names": [
+    "C1",
+    "C2",
+    "C3",
+    "C4",
+    "C5",
+    "C6",
+    "C7",
+    "O7",
+    "C8",
+    "C9",
+    "C10",
+    "O10",
+    "C11",
+    "O11",
+    "C12",
+    "O12",
+    "C13",
+    "C14",
+    "C15"
+  ],
+  "heavy_atom_count": 19,
+  "seed_embedding": 2026,
+  "ligand_charge": -1,
+  "sha256": {
+    "3KB0.pdb": "4b4b2cb3f0b7a3149b163ef8dc1de5a24bb1e9c1a7cfe608089fc8563c040353",
+    "A8S.cif": "10ed7e595650b0f69bc11604a15acf26c0697a447bbf30a61f97e7334ad55200",
+    "A8S_ideal.sdf": "2fded0913e25e1e26cda82839bf407adb3f15a6a994b3dd15555eb3f74f19d63"
+  }
+}

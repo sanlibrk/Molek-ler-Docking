@@ -1,0 +1,123 @@
+!kicker: YAPISAL BİYOİNFORMATİK / YÖNTEM ÇALIŞMASI
+# PYL2 reseptöründe ABA bağlanma pozunun yeniden yerleştirilmesi
+!subtitle: Bitkilerde kuraklık sinyali bağlamında eşlenmiş bir arama bütçesi pilotu
+!author: Burak Şanlı · Harran Üniversitesi · Bilgisayar Mühendisliği
+!meta: Akademik çalışma raporu / Aralık 2026
+
+## Öz
+Kuraklık yanıtının moleküler düzeyde yorumlanması, proteomik gözlemler ile belirli proteinlerin yapısal mekanizmalarının ayrı ayrı sınanmasını gerektirir. Bu çalışmanın amacı, <i>Arabidopsis thaliana</i> PYL2 reseptöründe absisik asit (ABA) için kristal yapıda gözlenen bağlanma pozunun, sabit reseptör varsayımı altında ne ölçüde yeniden üretilebildiğini incelemektir. ABA-bağlı 3KB0 yapısı kullanılarak, aynı tohum listesiyle iki farklı AutoDock Vina arama bütçesi karşılaştırıldı. Geometrik uygunluk, kristal poza göre ağır atom RMSD’siyle, hesaplama maliyeti ise çalışma süresiyle ayrı değerlendirildi.
+
+{{ABSTRACT_RESULTS}}
+
+Bu çalışma hakemli bir makale değil, yeniden çalıştırılabilir bir öğrenci pilotudur. Nohut türleri üzerinde yeni bir deney veya bağlanma afinitesi ölçümü yapılmamıştır. Sonuçlar test edilen tek kristal yapı ve kullanılan protokolle sınırlıdır.
+
+!flag: Anahtar kelimeler | moleküler docking · absisik asit · PYL2 · redocking · RMSD · tekrarlanabilirlik
+
+## Araştırma soruları
+1. Bilinen PYL2 cebinde Vina’nın ilk sıraya koyduğu ABA pozu kristaldeki konuma ne kadar yakındır?
+2. Arama bütçesi arttığında yakın aday bulma, bu adayı ilk sıraya koyma ve çalışma süresi birlikte nasıl değişir?
+3. Gözlenen sonuçların hangisi geometriyi, hangisi modelin sıralama davranışını gösterir?
+
+!note: Nohut proteomu biyolojik motivasyondur. Kristal poz testi Arabidopsis PYL2–ABA kompleksine aittir; veri setleri birleştirilmemiştir.
+
+!flag: Deney akışı | 3KB0 ve ABA → iki arama bütçesi → kristal poza RMSD ve süre kontrolü.
+
+<!-- PAGE -->
+!kicker: 01 / BİYOLOJİK BAĞLAM
+# Nohuttan yapısal bir soruya
+## 1. Giriş
+Çevik ve arkadaşları [1], kuraklığa toleranslı yabani nohut <i>Cicer reticulatum</i> ile görece duyarlı kültür nohudu <i>C. arietinum</i> arasında fizyolojik yanıt ve yaprak proteomunu karşılaştırmıştır. İki türde kök uzunluğu ve yaprak su içeriğinin azaldığı, serbest prolinin arttığı bildirilmiştir. Bu gözlemler, kuraklık yanıtının yalnızca tek bir proteine indirgenemeyeceğini gösteren biyolojik bağlamı sağlar. Çevik’in mikorizal nohut çalışması [10] da kuraklık yanıtını kök ve yaprakta fizyolojik/biyokimyasal düzeyde incelemiştir. Bu çalışmaların hiçbiri belirli bir ABA reseptöründe ligand pozunu ölçmez.
+
+ABA, su stresi yanıtıyla ilişkili bir bitki hormonudur. Melcher ve arkadaşlarının yapısal çalışması [2] ABA algılamasını PYR/PYL ailesi ve PP2C ortak reseptörü bağlamında incelemiştir. PYL2’nin ABA-bağlı yapısı [3], tahminin karşılaştırılabileceği deneysel atom koordinatları sağlar. Bu nedenle çalışma, nohut yayınını yeniden üretmek yerine bir model bitkide sınırlı bir yapısal doğrulama sorusu seçer. Gen ifadesi, protein bolluğu, ligand geometrisi ve bütün-bitki fenotipi farklı ölçüm katmanlarıdır.
+
+## 2. Veri seti, örnek birimi ve sınır
+| Kayıt | Ne gösterir? | Projedeki rolü |
+| --- | --- | --- |
+| Çevik vd., 2019 [1] | Nohutta fizyolojik ve yaprak proteom yanıtı | Biyolojik bağlam; docking girdisi değil |
+| PDB 3KB0 [3] | ABA-bağlı Arabidopsis PYL2; X-ışını kristalografisi, 1,95 Å | Zincir A reseptörü ve deneysel A8S poz referansı |
+| PDB 3KAZ [4] | Ligandsız Arabidopsis PYL2 yapısı | {{APO_TABLE_ROLE}} |
+| PDB kimyasal bileşeni A8S [5] | ABA’nın kimliği, bağları ve stereokimyası | Kimyasal kimliği koruyarak ligand hazırlama |
+
+Tek istatistiksel karşılaştırma birimi aynı tohumla eşleştirilmiş iki arama çalışmasıdır. Tohumlar ayrı birey, bitki veya kristal değildir. Çok sayıda poz üretilmesi biyolojik örnek sayısını artırmaz. Böylece bir yöntemin tek bir yapıdaki hesaplama davranışı, birden fazla türde genellenebilir sonuç gibi sunulmaz.
+
+!note: Genetikçi için yapı, sinyal algılamanın bir anlık görüntüsüdür. Mühendis için aynı yapı, koordinat ve atom tiplerinden oluşan bir girdi ile eşlenebilir bir deney referansıdır.
+
+<!-- PAGE -->
+!kicker: 02 / MALZEME VE YÖNTEM
+# Poz üretimi ve doğrulama
+## 3. Yapı hazırlama
+3KB0 kaydında zincir A ve ilişkili ABA tanımlandı. Kristal ligandın koordinatları poz doğrulaması için ayrı tutuldu. Reseptör ve hareketli ligand ayrı girdiler olarak hazırlandı; kristaldeki ligandın konumu, arama bölgesinin tanımlanmasında kullanıldığı için bu çalışma bilinen cepte redocking’dir, kör bağlanma yeri keşfi değildir. Ligand girdisi, kristaldeki pozu başlangıç çözümü olarak kopyalamak yerine kimyasal kimliğe dayalı bağımsız konformer ile hazırlandı. ABA’nın karboksilat durumu bir modelleme tercihidir; protein hareketi ve alternatif protonlanma senaryoları bu pilotun kapsamına alınmadı.
+
+{{METHOD_DETAIL}}
+
+## 4. Algoritma ve karşılaştırma protokolü
+AutoDock Vina [6,7], ligandın konumu, yönü ve esnek bağ açıları ile tanımlanan sürekli uzayda poz adayları arar. Özgün motor, rastgele değişiklikleri yerel BFGS optimizasyonuyla birleştiren tekrarlı yerel arama ve Metropolis kabulü kullanır. Izgara, sabit reseptörün etkileşimlerini hızlı sorgulamak içindir; BFS/DFS gibi düğüm dolaşımı değildir ve ligandı ızgara noktalarına kilitlemez. Bu ayrım, arama bütçesi değiştirilirken skor modelinin sabit kalmasını sağlar.
+
+{{DESIGN_DETAIL}}
+
+## 5. Ölçütler
+- <b>Birinci poz RMSD:</b> Vina’nın ilk sıradaki adayının kristal ABA’ya göre ağır atom RMSD’si.
+- <b>En yakın aday RMSD:</b> Döndürülen tüm adaylar içinde en küçük kristal-referans RMSD’si; yöntem sonucu seçerken kristali biliyormuş gibi yorumlanmaz.
+- <b>Başarı oranı:</b> RMSD ≤ 2,00 Å sağlayan tekrar sayısı / geçerli tekrar sayısı. Hem sayı hem yüzde raporlanır. Eşik bir çalışma ölçütüdür, biyolojik doğruluk garantisi değildir.
+- <b>Çalışma süresi:</b> Aynı ortamda ölçülen süre. Süre oranı aynı tohumun B/A değeridir; başka bilgisayarlara genellenmez.
+
+RMSD, ligand atomları tek başına üst üste uydurulmadan protein koordinat çerçevesinde hesaplanır. Kimyasal graf açısından eşdeğer ağır atom permütasyonları dikkate alınır [8]. Vina’nın terminalde birinci adayına göre verdiği RMSD ile kristal-referans ölçümü aynı değildir. Temas analizi 4,0 Å içinde ağır atom çifti bulunan kalıntıları sayar; Jaccard, referans ve tahmin temas kümelerinin kesişim büyüklüğünün birleşime oranıdır.
+
+<!-- PAGE -->
+!kicker: 03 / BULGULAR
+# Arama bütçesi ve poz uyumu
+## 6. Eşlenmiş pilot
+{{RESULTS_TABLE}}
+
+{{RESULTS_TEXT}}
+
+{{PAIRED_FIGURE}}
+
+!note: Birinci poz ve en yakın poz aynı aday olmak zorunda değildir. Sorular ayrı tutulur: “Arama buldu mu?” ve “Skor sıralaması bunu öne çıkardı mı?”
+
+{{APO_SECTION}}
+<!-- PAGE -->
+!kicker: 04 / TARTIŞMA
+# Geometri neyi gösteriyor?
+{{POSE_FIGURE}}
+
+{{POSE_DEMO}}
+
+## 7. Bilimsel yorum ve sınırlamalar
+Kristal yapıya düşük RMSD, aynı koşullardaki poz benzerliğini gösterir. Buna rağmen benzer RMSD’li iki pozun farklı atomik temaslar içermesi mümkündür. Hidrojen bağı gibi belirli bir temas raporlanacaksa uygun atom kimliğiyle mesafe ve geometri ayrıca kontrol edilmelidir. Skor, deneye ölçülmüş bağlanma enerjisi gibi aktarılamaz; yakın poz da ABA sinyalinin bütün-bitki düzeyindeki etkisini tahmin etmez.
+
+Model, tek bir holo reseptör ve kristal merkezli araştırma alanı kullanır. Biyolojik örnekler tekrarlanmamış, aynı yapıda arama tekrarlanmıştır. Sabit reseptör, modelleme tercihleri ve kristal koşulları nedeniyle performans başka ceplere, farklı PYL proteinlerine veya nohut türlerine genellenemez. {{APO_DISCUSSION}}
+
+## 8. Bir sonraki deney için karar
+Yakın aday var ama geride sıralanıyorsa adayları değiştirmeden yeniden sıralama denenebilir (GNINA [9]). Her iki koşulda da yakın aday yoksa önce atom eşleşmesi, bağımsız ligand hazırlama, kutu ve arama bütçesi incelenmelidir. Farklı bir motor kullanmak arama ve skorlamayı birlikte değiştirebilir; sonuç farkı tek başına genetik algoritmaya veya herhangi bir bileşene yüklenemez.
+
+<!-- PAGE -->
+!kicker: 05 / TEKRARLANABİLİRLİK VE KAYNAKLAR
+# Bulgudan girdiye geri dönmek
+## 9. Tekrarlanabilirlik dosyaları
+Grafik → özet tablo → ham poz ve günlük → yapı/ligand dosyası → koşu ayarı zincirini korumak gerekir. İki grubun aynı tohumlarını aynı satırda göstermek hata teşhisini kolaylaştırır. Bir koşu başarısız olursa bu satır “yakın poz yok” diye yorumlanmaz. Başarısızlık ayrıca raporlanır; çift analizine alınma kuralı açık olmalıdır. Repo girdi, parametre, analiz ve sunum katmanlarını ayırır. Yeni bir örnekte araştırma sorusu ve ölçütler, sonucu görmeden önce tanımlanmalıdır.
+
+!flag: Çalışma deposu | https://github.com/sanlibrk/Molek-ler-Docking
+
+<b>İki doğrulama sorusu:</b> “Bütün atomlar 5 Å aynı yönde kayarsa ne olur?” Sabit protein çerçevesinde RMSD 5 Å kalır. Hesaplama kodu bu yapay 5 Å ötelemeyi ve referansın kendisiyle karşılaştırmasını kontrol eder. “Vina’nın ilk adayında terminal RMSD’si neden 0?” O sütun kristale değil, Vina’nın kendisine ait ilk adaya göre hesaplandığı için. Grafiği değiştirmek bu iki kontrolü veya docking çalışmasını yeniden yürütmeyi gerektirmez.
+
+## 10. Kaynakça
+[1] Çevik, S. vd. (2019). Comparative physiological and leaf proteome analysis between drought-tolerant chickpea <i>Cicer reticulatum</i> and drought-sensitive chickpea <i>C. arietinum</i>. <i>Journal of Biosciences</i>, 44(1). PMID: 30837371. https://pubmed.ncbi.nlm.nih.gov/30837371/
+
+[2] Melcher, K. vd. (2009). A gate-latch-lock mechanism for hormone signalling by abscisic acid receptors. <i>Nature</i>, 462, 602-608. https://doi.org/10.1038/nature08613
+
+[3] RCSB PDB. 3KB0: Crystal structure of abscisic acid-bound PYL2. https://doi.org/10.2210/pdb3KB0/pdb
+
+[4] RCSB PDB. 3KAZ: Crystal structure of abscisic acid receptor PYL2. https://doi.org/10.2210/pdb3KAZ/pdb
+
+[5] RCSB PDB Chemical Component Dictionary. A8S (abscisic acid). https://www.rcsb.org/ligand/A8S
+
+[6] Trott, O. ve Olson, A. J. (2010). AutoDock Vina: improving the speed and accuracy of docking with a new scoring function, efficient optimization, and multithreading. <i>J. Comput. Chem.</i>, 31, 455-461. https://doi.org/10.1002/jcc.21334
+
+[7] Eberhardt, J. vd. (2021). AutoDock Vina 1.2.0: New Docking Methods, Expanded Force Field, and Python Bindings. <i>J. Chem. Inf. Model.</i>, 61, 3891-3898. https://doi.org/10.1021/acs.jcim.1c00203
+
+[8] Meli, R. ve Biggin, P. C. (2020). spyrmsd: symmetry-corrected RMSD calculations in Python. <i>J. Cheminformatics</i>, 12, 49. https://doi.org/10.1186/s13321-020-00455-2
+
+[9] McNutt, A. T. vd. (2021). GNINA 1.0: molecular docking with deep learning. <i>J. Cheminformatics</i>, 13, 43. https://doi.org/10.1186/s13321-021-00522-2
+
+[10] Çevik, S. (2021). Effects of Severe Drought Stress on Some Physiological and Biochemical Parameters of AMF Inoculated <i>C. arietinum</i>. <i>Yüzüncü Yıl Üniversitesi Tarım Bilimleri Dergisi</i>, 31(3). https://dergipark.org.tr/en/pub/yyutbd/article/870384

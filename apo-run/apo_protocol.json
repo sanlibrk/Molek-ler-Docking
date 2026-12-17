@@ -1,0 +1,24 @@
+{
+  "mobile": "3KAZ chain C, selected for chain completeness before docking; protein ATOM records only; BU2 and waters omitted",
+  "reference": "3KB0 chain A",
+  "matched_CA": 176,
+  "CA_alignment_RMSD_A": 1.1836427760138615,
+  "same_holo_center_A": [
+    25.659,
+    -20.584,
+    -12.907
+  ],
+  "box_A": [
+    20.0,
+    20.0,
+    20.0
+  ],
+  "seeds": [
+    11,
+    22,
+    33
+  ],
+  "exhaustiveness": 4,
+  "sha256_3KAZ_pdb": "4b17319faf00aa6ca3d7a819e4f886258d497eac92a5674eab5315d4744e7802",
+  "interpretation": "exploratory cross-docking; no ABA-bound experimental pose in 3KAZ. Comparison is against holo 3KB0 ABA after aligning proteins."
+}
