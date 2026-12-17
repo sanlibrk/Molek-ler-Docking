@@ -26,3 +26,7 @@ Sertan Çevik ve arkadaşlarının [iki nohut türünde kuraklık yanıtı ve ya
 | 7 | Sunum ve prova: biyolojik soru → yöntem → sonuç → sınırlar |
 
 **Durum:** Araştırma tasarımı hazır. Henüz deney sonucu veya performans iddiası yok.
+
+## Uygulamalı eğitim
+
+- [Ders 1 · Docking mantığı, algoritma, yazılım akışı ve R alıştırması](dersler/01-docking-mantigi-ve-R.md)
