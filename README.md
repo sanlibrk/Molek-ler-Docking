@@ -33,3 +33,4 @@ Sertan Çevik ve arkadaşlarının [iki nohut türünde kuraklık yanıtı ve ya
 
 - [Ders 1 · Docking mantığı, algoritma, yazılım akışı ve R alıştırması](dersler/01-docking-mantigi-ve-R.md)
 - [Ders 2 · Vina algoritması, mimari ve alternatifler](dersler/02-algoritma-mimari-alternatifler.md)
+- [Ders 3 · Kristal referans, terminal pilotu, RMSD ve eşleştirilmiş A/B](dersler/03-pilot-dogrulama-ve-ab.md)
