@@ -23,6 +23,15 @@ Protein–ligand yapısı, atomların kimliğini ve üç boyutlu koordinatların
 
 Vina, docking motoru; R, onun yerine docking yapan bir dil değil. R’de CSV okur, satırları gruplar, özet istatistik hesaplar ve grafik çizeriz. Sürüm, giriş dosyaları, kutunun merkezi/boyutu, tohum ve arama ayarı kayda geçmezse aynı sonucun nasıl elde edildiği denetlenemez. Ham motor çıktısını dönüştürülmüş tablodan ayrı saklamak, hatanın motor çalıştırmada mı analizde mi olduğunu bulmayı kolaylaştırır.
 
+## İki gözle aynı problem
+
+| Adım | Genetikçi gözüyle | Bilgisayar mühendisi gözüyle | Bağlantı |
+| --- | --- | --- | --- |
+| Gen → protein → yapı | PYL2 geni reseptörü kodlar; bağlanma cebini anlamak için proteinin üç boyutlu yapısına bakarız. | Bir gen dizisi karakter dizisidir; yapı dosyası atom kimliği ve 3B koordinatlar içerir. | DNA dizisi doğrudan Vina girdisi değildir. Aynı biyolojik varlığın temsili, sorduğumuz soruya göre değişir. |
+| Bağlanma cebi → arama kutusu | ABA’nın oturabileceği cep, çevresindeki amino asitlerle anlam kazanır. | Arama kutusu algoritmanın değerlendirebileceği konumları sınırlar. | Kutu yanlış yerdeyse iyi skor bile doğru cebin bulunduğunu göstermez. Bilinen cebi vermek, yöntemi sınar; cebi keşfetmiş olmak değildir. |
+| Kristal poz → doğrulama | Kristal yapı, belirli deney koşullarında gözlenen bağlanma biçiminin referansıdır. | Kristal poz, tahminle karşılaştırılan referanstır; sıralama ve geometri ayrı ölçülür. | İkinci poz kristale yakınsa arama yakın bir aday üretmiştir; birinci pozun uzak olması, sıralamanın bu adayı öne almadığını gösterir. |
+| Hücresel yorum → model sınırı | Yakın bir poz, tek başına gen ifadesini ya da bitkinin kuraklığa dayanıklılığını açıklamaz. | Geometrik hata metriği, ölçmediğimiz biyolojik bir hedefin metriğine dönüşmez. | Yapısal tahmin ile proteomik gözlem birbirini tamamlayabilir; biri diğerinin yerine geçmez. |
+
 ## 4. İlk R alıştırması
 
 Aşağıdaki **sentetik** tablo deney sonucu değildir. Her satır bir aday poz; her tohum bağımsız bir arama tekrarı. Skor sütunu Vina benzeri bir sıralama örneği, RMSD sütunu ise kristal benzetimine olan uzaklık, ångström birimindedir.
