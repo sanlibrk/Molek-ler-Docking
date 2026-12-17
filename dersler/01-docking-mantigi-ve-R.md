@@ -2,6 +2,8 @@
 
 **Bu dersin sonunda:** bir docking çalışmasının girdilerini, arama ile skorlamanın farkını ve referans poz denetimini kendi cümlelerinle açıklayabileceksin.
 
+![Docking iş akışı: veri, arama, skor ve kristal referansla doğrulama](gorseller/docking-akisi.svg)
+
 ## 1. Biyolojik soru ve sayısal model
 
 ABA, bitkinin kuraklık yanıtında rol oynayan bir hormondur. PYL2, bu hormonu bağlayan reseptörlerden biridir. [3KB0 kristal yapısı](https://www.rcsb.org/structure/3KB0), ABA’nın PYL2 içindeki deneysel konumunu içerir. İlk deneyde bu ABA pozunu arama programına cevap olarak vermiyoruz; ligandı çıkarıp yeniden yerleştiriyoruz. Bağlanma cebinin yerini bu yapıdan biliyoruz, o yüzden bu **kör docking değil**, bilinen cebe **yeniden yerleştirme (redocking)** deneyi.
